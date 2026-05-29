@@ -33,7 +33,7 @@ class BookmarksScreen extends ConsumerWidget {
                 error: (error, stackTrace) => _BookmarkError(message: error.toString()),
               ),
             ),
-            if (folderId == null) const MarkerTabBar(activeRoute: AppRoute.bookmarks),
+            if (folderId == null) const MarkerTabBar(activeRoute: AppRoute.library),
           ],
         ),
       ),
@@ -226,7 +226,7 @@ class _BookmarksContentState extends ConsumerState<_BookmarksContent> {
         _BookmarkHeader(
           title: contents.folder?.title ?? 'Bookmarks',
           funEnabled: funEnabled,
-          canPop: folderId != null,
+          canPop: folderId != null || context.canPop(),
           isEditing: _isEditing,
           onBackPressed: () => popOrGoNamed(context, AppRoute.bookmarks),
           onCreateFolder: () => _createFolder(context, ref),

@@ -30,8 +30,7 @@ void main() {
     await tester.pump();
     await tester.pump();
 
-    await tester.tap(find.text('Bookmarks'));
-    await pumpRouteTransition(tester);
+    await _openBookmarksFromLibrary(tester);
     expect(find.text('Bookmarks'), findsWidgets);
     expect(find.text('Library'), findsOneWidget);
     expect(find.text('Browser'), findsOneWidget);
@@ -55,8 +54,7 @@ void main() {
     await tester.pump();
     await tester.pump();
 
-    await tester.tap(find.text('Bookmarks'));
-    await pumpRouteTransition(tester);
+    await _openBookmarksFromLibrary(tester);
     await tester.tap(find.text('Programming'));
     await pumpRouteTransition(tester);
     expect(find.text('Child Bookmark'), findsOneWidget);
@@ -74,8 +72,7 @@ void main() {
     await tester.pump();
     await tester.pump();
 
-    await tester.tap(find.text('Bookmarks'));
-    await pumpRouteTransition(tester);
+    await _openBookmarksFromLibrary(tester);
     await tester.longPress(find.text('Example Article'));
     await pumpRouteTransition(tester);
     expect(find.text('Bookmark'), findsOneWidget);
@@ -89,8 +86,7 @@ void main() {
     await tester.pump();
     await tester.pump();
 
-    await tester.tap(find.text('Bookmarks'));
-    await pumpRouteTransition(tester);
+    await _openBookmarksFromLibrary(tester);
     await tester.tap(find.text('Edit'));
     await tester.pump();
     await tester.tap(find.text('Example Article'));
@@ -112,8 +108,7 @@ void main() {
     await tester.pump();
     await tester.pump();
 
-    await tester.tap(find.text('Bookmarks'));
-    await pumpRouteTransition(tester);
+    await _openBookmarksFromLibrary(tester);
 
     final list = tester.widget<ReorderableList>(find.byType(ReorderableList));
     list.onReorderItem!(0, 1);
@@ -142,6 +137,11 @@ void main() {
     await tester.pump();
     expect(find.text('Edit Bookmark'), findsOneWidget);
   });
+}
+
+Future<void> _openBookmarksFromLibrary(WidgetTester tester) async {
+  await tester.tap(find.text('Show All').first);
+  await pumpRouteTransition(tester);
 }
 
 Future<void> _seedBookmarkManager(AppDatabase database) async {

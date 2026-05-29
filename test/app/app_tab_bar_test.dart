@@ -17,14 +17,12 @@ void main() {
     final browserCenter = tester.getCenter(find.text('Browser')).dx;
     final feedsCenter = tester.getCenter(find.text('Feeds')).dx;
     final libraryCenter = tester.getCenter(find.text('Library')).dx;
-    final bookmarksCenter = tester.getCenter(find.text('Bookmarks')).dx;
-    final annotationsCenter = tester.getCenter(find.text('Annotations')).dx;
     final settingsCenter = tester.getCenter(find.text('Settings')).dx;
 
     expect(browserCenter, lessThan(feedsCenter));
     expect(feedsCenter, lessThan(libraryCenter));
-    expect(libraryCenter, lessThan(bookmarksCenter));
-    expect(bookmarksCenter, lessThan(annotationsCenter));
-    expect(annotationsCenter, lessThan(settingsCenter));
+    expect(libraryCenter, lessThan(settingsCenter));
+    expect(find.text('Bookmarks'), findsNothing);
+    expect(find.text('Annotations'), findsNothing);
   });
 }
