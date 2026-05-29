@@ -74,7 +74,7 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen> {
                   onOpenUrl: (url) => _openInBrowser(context, ref, url),
                   onOpenAnnotation: (annotationId) => _openAnnotation(context, annotationId),
                   onOpenBookmarks: () => context.goNamed(AppRoute.bookmarks.routeName),
-                  onOpenAnnotations: () => context.pushNamed(AppRoute.annotations.routeName),
+                  onOpenAnnotations: () => context.goNamed(AppRoute.annotations.routeName),
                 ),
                 loading: () => const Center(child: CupertinoActivityIndicator()),
                 error: (error, stackTrace) => _LibraryError(message: error.toString()),
@@ -325,7 +325,9 @@ class _AllAnnotationsScreenState extends ConsumerState<AllAnnotationsScreen> {
                 onExportMarkdown: _selectedIds.isEmpty ? null : () => _openExport(context, _selectedIds, 'markdown'),
                 onExportJson: _selectedIds.isEmpty ? null : () => _openExport(context, _selectedIds, 'json'),
                 onDelete: _selectedIds.isEmpty ? null : () => _deleteSelected(),
-              ),
+              )
+            else
+              const MarkerTabBar(activeRoute: AppRoute.annotations),
           ],
         ),
       ),
@@ -430,7 +432,7 @@ class _AllAnnotationsContent extends StatelessWidget {
   Widget build(BuildContext context) => CustomScrollView(
     slivers: [
       CupertinoSliverNavigationBar(
-        largeTitle: const Text('Annotations'),
+        largeTitle: const Funnotation(color: CupertinoColors.activeBlue, child: Text('Annotations')),
         backgroundColor: CupertinoColors.black,
         border: null,
         previousPageTitle: 'Library',
@@ -1304,7 +1306,14 @@ class _AnnotationFilterBar extends StatelessWidget {
               color: filter == candidate ? CupertinoColors.activeBlue : const Color(0xFF1C1C20),
               borderRadius: BorderRadius.circular(8),
               onPressed: () => onChanged(candidate),
-              child: Text(candidate.label, style: const TextStyle(fontSize: 13, letterSpacing: 0)),
+              child: Text(
+                candidate.label,
+                style: TextStyle(
+                  color: filter == candidate ? CupertinoColors.white : CupertinoColors.activeBlue,
+                  fontSize: 13,
+                  letterSpacing: 0,
+                ),
+              ),
             ),
           ),
       ],

@@ -97,9 +97,7 @@ final routerProvider = Provider<GoRouter>((ref) {
       GoRoute(
         path: AppRoute.annotations.path,
         name: AppRoute.annotations.routeName,
-        pageBuilder: (context, state) {
-          return MarkerTransitionPage<void>(key: state.pageKey, child: const AllAnnotationsScreen());
-        },
+        pageBuilder: (context, state) => MarkerTabPage<void>(key: state.pageKey, child: const AllAnnotationsScreen()),
       ),
       GoRoute(
         path: AppRoute.libraryPage.path,

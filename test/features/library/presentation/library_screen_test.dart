@@ -2,6 +2,7 @@ import 'package:drift/native.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:marker/core/database/app_database.dart';
+import 'package:marker/core/widgets/funnotation.dart';
 
 import '../../../helpers/harness.dart';
 
@@ -66,8 +67,12 @@ void main() {
     await tester.tap(find.text('Show All'));
     await pumpRouteTransition(tester);
 
-    expect(find.text('Annotations'), findsOneWidget);
+    expect(find.text('Annotations'), findsWidgets);
+    expect(find.byType(Funnotation), findsWidgets);
     expect(find.text('Recent Article'), findsOneWidget);
+    expect(tester.widget<Text>(find.text('All').first).style?.color, CupertinoColors.white);
+    expect(tester.widget<Text>(find.text('Highlights').first).style?.color, CupertinoColors.activeBlue);
+    expect(find.text('Settings'), findsOneWidget);
   });
 
   testWidgets('searches library and opens recent annotated page detail', (tester) async {
